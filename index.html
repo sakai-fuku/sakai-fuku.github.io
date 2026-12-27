@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>酒井 梟｜つくったものと、書いたもの</title>
+<meta name="description" content="高知県四万十町で、事務や引き継ぎの仕組みづくり、Webサイト・広報紙・文章の制作をしています。つくったものと、書いたものをまとめました。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="酒井 梟｜つくったものと、書いたもの">
+<meta property="og:description" content="高知県四万十町で、事務や引き継ぎの仕組みづくり、Webサイト・広報紙・文章の制作をしています。つくったものと、書いたものをまとめました。">
+<meta property="og:url" content="https://sakai-fuku.github.io/">
+<meta property="og:image" content="https://sakai-fuku.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 色：四万十川の深い緑／山の空気の白／柚子の黄 */
+:root{--ink:#0f3b3a;--ink2:#4b6968;--paper:#f7faf9;--line:#cfdcda;--yuzu:#f4d03a;--dot:#1b5250;--pad:clamp(20px,4vw,56px);--edge:clamp(12px,1.7vw,32px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:500 16px/1.8 "Zen Kaku Gothic New",sans-serif}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--yuzu);outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+.name svg{display:block;width:54px;height:auto;overflow:visible}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 6s infinite}.pu{transition:transform .15s}
+@keyframes blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.08)}}
+@media(prefers-reduced-motion:reduce){.eye{animation:none}}
+
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px var(--pad);transition:color .3s}
+header::before{content:"";position:absolute;z-index:-1;inset:0 0 -30px;pointer-events:none;background:linear-gradient(var(--paper) 38%,transparent);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);-webkit-mask-image:linear-gradient(#000 50%,transparent);mask-image:linear-gradient(#000 50%,transparent);transition:opacity .3s}
+header.dark{color:var(--paper)}
+header.dark::before{background:linear-gradient(var(--ink) 45%,transparent)}
+header .name{font-size:22px;line-height:1.2;text-decoration:none;white-space:nowrap}
+[id]{scroll-margin-top:68px}
+#can{scroll-margin-top:0}
+header nav{display:flex;gap:4px;font-size:15px;font-weight:700}
+header nav a{text-decoration:none;padding:10px;white-space:nowrap}
+header nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+
+.intro{padding:clamp(28px,6vw,72px) var(--pad) clamp(28px,4vw,48px)}
+.intro h1{font-size:clamp(30px,5.2vw,60px);font-weight:900;line-height:1.35;word-break:auto-phrase;text-wrap:balance}
+.intro p{max-width:44em;margin-top:14px}
+
+.filter{display:flex;flex-wrap:wrap;gap:8px;padding:0 var(--pad) 24px}
+.filter button{min-height:44px;padding:6px 18px;border:1.5px solid var(--ink);border-radius:99px;font-weight:700;font-size:15px;transition:background .2s}
+.filter button:hover{background:#fff}
+.filter button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+
+.works{position:relative}
+.grid{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,2.2vw,40px) var(--edge);padding:0 var(--edge) clamp(200px,24vw,380px);list-style:none}
+/* 画面の下のふちで、すうっとにじんで続く */
+.fade{position:sticky;z-index:3;bottom:0;height:min(11vh,90px);margin-top:calc(-1*min(11vh,90px));pointer-events:none;transition:opacity .4s}
+.fade::before,.fade::after{content:"";position:absolute;inset:0}
+.fade::before{backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px);-webkit-mask-image:linear-gradient(transparent,#000 65%);mask-image:linear-gradient(transparent,#000 65%)}
+.fade::after{background:linear-gradient(transparent,color-mix(in srgb,var(--paper) 78%,transparent))}
+.fade.off{opacity:0}
+/* カードの終わりから緑の面へ、点が育ってつながる */
+.melt{position:absolute;left:0;bottom:0;width:100%;height:clamp(200px,24vw,380px);pointer-events:none}
+.card{display:block;width:100%;text-align:left;padding:0}
+.card[hidden],li[hidden]{display:none}
+.thumb{display:block;aspect-ratio:1.905;overflow:hidden;border-radius:6px;position:relative;box-shadow:0 1px 0 var(--line),0 6px 18px rgba(15,59,58,.1)}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.04)}
+.gk{position:absolute;inset:0;container-type:inline-size;display:none}
+.gk.on{display:block}
+.thumb .gk img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:bottom;transform:none;transition:none}
+.gk-say{position:absolute;left:4.2%;top:72%;width:53%;height:18%;display:flex;align-items:center;justify-content:center;background:#fff;border:max(1.5px,.34cqw) solid #1d1d1f;border-radius:1.8cqw;color:#1d1d1f;font-weight:900;font-size:3.35cqw;line-height:1;white-space:nowrap;animation:gkpop .38s cubic-bezier(.3,1.6,.5,1)}
+.gk.ans .gk-say{background:#fff3c2}
+.gk::before{content:"";position:absolute;left:3.9%;top:71%;width:52%;height:16%;background:#faf8f3}
+.gk-box{position:absolute;left:59.2%;top:15.8%;width:37.2%;height:74.4%;border:max(1.5px,.34cqw) solid #1d1d1f;border-radius:2.6cqw;overflow:hidden;transition:background-color .5s}
+.gk-c{position:absolute;bottom:7%;width:47%;height:68%;left:3%;transform-origin:50% 100%;animation:gksway 2.2s ease-in-out infinite}
+.gk-c+.gk-c{left:50%;animation-delay:-1.1s}
+.gk .a,.gk.ans .q{visibility:hidden}.gk.ans .a{visibility:visible}
+.gk.ans .gk-c+.gk-c{animation:gkhop .55s ease-out 2}
+.gk-box i{position:absolute;top:7%;width:5.2cqw;height:5.2cqw;display:grid;place-items:center;border:max(1.5px,.3cqw) solid #1d1d1f;border-radius:50%;font:900 3.3cqw/1 "Zen Kaku Gothic New",sans-serif;color:#1d1d1f;background:#fff;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.gk-q{left:19%}.gk-a{right:19%;transform:scale(0)}
+.gk.ans .gk-q{transform:scale(0)}.gk.ans .gk-a{transform:none}
+@keyframes gkpop{from{transform:scale(.9);opacity:.3}}
+@keyframes gksway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes gkhop{0%,100%{transform:none}45%{transform:translateY(-9%)}}
+.tile{display:flex;align-items:flex-end;height:100%;padding:18px 20px;background-color:var(--ink);color:var(--paper);font-weight:900;font-size:clamp(17px,1.7vw,23px);line-height:1.45;word-break:auto-phrase;position:relative}
+.tile canvas{position:absolute;inset:0;width:100%;height:100%}
+.tile span{position:relative}
+.tile .l3{display:block;font-size:.9em;line-height:1.75}
+.tile.y{background-color:var(--yuzu);color:var(--ink)}
+.card b{display:block;margin-top:12px;line-height:1.5;font-weight:700}
+.card small{display:block;font-size:14px;color:var(--ink2)}
+
+.can{background:var(--ink);color:var(--paper);padding-top:84px}
+.can h2{padding:0 var(--pad) 28px;font-size:clamp(28px,4vw,44px);font-weight:900;line-height:1.3}
+.care{padding:26px var(--pad) 8px;max-width:62em;border-top:1px solid #3a6361}
+.row{border-top:1px solid #3a6361}
+.row summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:5fr 6fr 48px;gap:24px;align-items:center;padding:26px var(--pad);position:relative;isolation:isolate;transition:color .3s}
+.row summary::-webkit-details-marker{display:none}
+/* 柚子色が左からすっと入る */
+.row summary::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--yuzu);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.row[open] summary::before{transform:scaleX(1)}
+.row[open] summary{color:var(--ink)}
+.row summary strong{font-size:clamp(20px,2.4vw,30px);font-weight:900;line-height:1.4;word-break:auto-phrase}
+.row i{width:44px;height:44px;border:1.5px solid currentColor;border-radius:50%;display:grid;place-items:center;transition:transform .3s}
+.row i::before{content:"";width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/14px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 14px no-repeat}
+.row[open] i{transform:rotate(45deg)}
+.row div{padding:24px var(--pad) 34px;max-width:52em}
+@media(hover:hover){.row summary:hover::before{transform:scaleX(1)}.row summary:hover{color:var(--ink)}}
+
+.contact{position:relative;overflow:hidden;background:var(--ink);color:var(--paper);min-height:min(620px,90vh);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(56px,8vw,96px) var(--pad) 28px}
+.contact canvas{position:absolute;inset:0;width:100%;height:100%}
+.contact>div,.contact footer{position:relative}
+.contact h2{font-size:clamp(32px,4.4vw,60px);font-weight:900;line-height:1.3;word-break:auto-phrase}
+.contact .btn{display:inline-block;margin-top:28px;padding:14px 30px;border-radius:99px;background:var(--yuzu);color:var(--ink);font-weight:900;font-size:18px;text-decoration:none}
+.contact .btn:hover{background:#fff}
+.contact footer{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;font-size:15px;margin-top:64px}
+.contact footer a{padding:8px 0}
+
+dialog{border:0;padding:0;margin:auto;width:min(720px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border-radius:10px;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(10,40,39,.6)}
+dialog[open]{animation:up .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+dialog .thumb{border-radius:0;box-shadow:none}
+.body{padding:24px clamp(20px,4vw,36px) 32px}
+.body h3{font-size:clamp(21px,3vw,27px);line-height:1.45;font-weight:900;word-break:auto-phrase}
+.body p{margin-top:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin-top:20px}
+.tags li{font-size:14px;line-height:1.5;padding:3px 12px;border:1px solid var(--line);border-radius:99px;color:var(--ink2)}
+.body .plus{margin-top:28px;padding:16px 18px;background:#fdf3c4;border-radius:8px;font-size:15px}
+.plus b{display:block}.plus a{white-space:nowrap;margin-left:.4em}
+.body .go{display:inline-block;margin-top:24px;padding:12px 26px;border-radius:99px;background:var(--ink);color:var(--paper);font-weight:700;text-decoration:none}
+.close{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;background:var(--paper);box-shadow:0 2px 8px rgba(0,0,0,.25);font-size:22px;line-height:1}
+
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){
+ .grid{grid-template-columns:1fr;gap:28px}
+ header .name{font-size:19px} header nav{font-size:13px;gap:0} header nav a{padding:10px 5px}
+ .tile{font-size:21px} .tile .l3{font-size:min(.9em,4.4vw)}
+ .grid{padding-bottom:230px}
+ .row summary{grid-template-columns:1fr 44px;gap:6px 14px;padding-block:20px}
+ .row summary span{grid-column:1;grid-row:2;font-size:15px} .row i{grid-column:2;grid-row:1/3}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="name" href="#top" aria-label="酒井 梟　ページの先頭へ"><svg viewBox="82 124 322 232" aria-hidden="true"><g class="eye"><path d="M170 186C194 190 209 208 213 232C221 262 215 294 192 311C170 326 137 323 116 306C95 290 91 257 101 229C112 201 142 182 170 186Z" fill="#f4d03a" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><g class="pu"><circle cx="161" cy="273" r="29" fill="#0c2b2a"/><ellipse cx="159" cy="270" rx="9" ry="6" transform="rotate(-35 159 270)" fill="#fff"/></g></g><g class="eye"><path d="M346 193C318 196 290 217 268 243C255 262 253 296 264 318C280 344 318 350 346 338C372 324 389 296 390 267C389 238 374 214 343 207" fill="#f4d03a" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><g class="pu"><circle cx="305" cy="292" r="29" fill="#0c2b2a"/><ellipse cx="308" cy="289" rx="9" ry="6" transform="rotate(-35 308 289)" fill="#fff"/></g></g><path d="M214 280L248 285L233 322Z" fill="currentColor" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/><path d="M152 151Q163 139 180 138M334 140Q352 141 367 155" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/></svg></a>
+  <nav aria-label="ページ内"><a href="#works">つくったもの</a><a href="#can">できること</a><a href="#contact">相談</a></nav>
+</header>
+
+<main id="top">
+<section class="intro">
+  <h1>四万十町で、仕組みとサイトと文章をつくっています。</h1>
+  <p>酒井 紀子（屋号 酒井 梟／さかい ふく）です。高知県四万十町を拠点に、企業の事務・受発注や業務引き継ぎの仕組み化、現場に合わせた小さな業務ツール・アプリの試作と改善を伴走支援しています。あわせて、図書・公園機能を提供する委託事業の運営や、Webサイト・広報紙・チラシ・文章の制作も手がけています。</p>
+  <p>現場にあるやり方や想いを丁寧に伺い、AIも実務で活かしながら、無理なく続けられる形に整えることを大切にしています。</p>
+</section>
+
+<div class="filter" id="works" role="group" aria-label="種類でしぼる"></div>
+<div class="works"><canvas class="melt" aria-hidden="true"></canvas><ul class="grid" id="grid"></ul><div class="fade" aria-hidden="true"></div></div>
+
+<section class="can" id="can">
+  <h2>できること</h2>
+  <details class="row"><summary><strong>現場に寄り添う業務設計・引き継ぎ</strong><span>帳簿・受発注・手順づくり、記録の構造化</span><i aria-hidden="true"></i></summary><div>移住16年目。行政・教育・企業の現場を行き来してきた経験から、これまでのやり方や想いを丁寧に伺い、無理なく続けられる仕組みへ整えます。やり方と判断の経緯を残し、引き継げる形にします。</div></details>
+  <details class="row"><summary><strong>AIの実務活用・業務ツール試作</strong><span>Claude・Gemini・ChatGPT、現場向けツール</span><i aria-hidden="true"></i></summary><div>Claude・Gemini・ChatGPT等を日々の業務に活用しています。AIの効率性と現場感覚を両立し、小さな業務ツールの試作と改善から、発信・制作まで支援します。</div></details>
+  <details class="row"><summary><strong>Webサイト・広報紙・チラシ</strong><span>お店・個人事業・地域団体の「伝わる形」</span><i aria-hidden="true"></i></summary><div>情報の整理、スマートフォン対応、公開後の運用・引き継ぎのしやすさを大切に制作します。ご希望に応じて、共有したときの画像（OGP）やアクセス解析などの「装備5点」もお付けします。広報紙やチラシの編集・DTPも承ります。寄付やご支援のお願い資料をWebページで作ることや、動きのあるスライドづくりも承ります。会社案内などのPDFから、サイトに仕立てることもできます。</div></details>
+  <details class="row"><summary><strong>取材・ライティング</strong><span>エッセイ・論考・広報・企画書</span><i aria-hidden="true"></i></summary><div>地域や事業に確かにある価値や想いを、文章で届く形につなげます。専門誌への寄稿の経験もあります。</div></details>
+  <details class="row"><summary><strong>助成金・委託事業の運営</strong><span>申請・予算管理・実績報告</span><i aria-hidden="true"></i></summary><div>活動に合う助成金の申請から、予算管理、実績報告まで。活動計画の整理や、領収書の整理もお手伝いします。</div></details>
+  <details class="row"><summary><strong>スマホ・AIの講座とサポート</strong><span>ご高齢の方・はじめての方にも</span><i aria-hidden="true"></i></summary><div>四万十町認定のスマホサポーターです。声での入力や写真の活用、AIとの会話などを、実際に触りながら試していただく講座を行っています。進行表や持ち帰り資料もご用意します。</div></details>
+  <p class="care">ここに挙げているのは一例です。書かれていないことも、まずはご相談ください。業務でお預かりする書類やデータ、AI活用時の情報管理には細心の注意を払って対応しています。</p>
+</section>
+</main>
+
+<section class="contact" id="contact">
+  <div>
+    <h2>まとまっていない話でも、<br>大丈夫です。</h2>
+    <a class="btn" href="mailto:tetiteti36@gmail.com?subject=%E3%81%94%E7%9B%B8%E8%AB%87">メールで相談する</a>
+  </div>
+  <footer><span>酒井 梟（酒井紀子）高知県四万十町</span></footer>
+</section>
+
+<dialog id="dlg" aria-labelledby="dt"><button class="close" aria-label="閉じる">×</button><div id="dbody"></div></dialog>
+
+<script>
+// ▼ 載せるものは、ここに1件足すだけで増える
+const items=[
+ {k:'仕組み',t:'受発注・出荷管理の仕組み化と運用支援',s:'町内の事業者（社名非公開）',tile:'LINEもメールも、ひとつの流れに',p:['LINE・チャット・メールなど複数の窓口から届く注文を整理し、出荷状況一覧の整備、現場向けの小さな発注アシストアプリ（ツール）の試作・運用改善、月次締め資料の突き合わせまでを継続支援しています。','現場の連絡の流れを変えすぎず、抜け漏れを防ぐ手順づくりを心がけています。'],g:'受発注管理／業務ツール試作／スプレッドシート／AI活用'},
+ {k:'サイト',t:'議会ナビ（四万十町議会）',s:'町議会の情報を、住民の使いやすさから',img:'gikai',live:1,nosell:1,u:'https://shimantocho-gikai-navi.github.io/',p:['町議会の情報や選挙の日程、投票所などを、スマートフォンから探しやすい形にまとめたサイトです。「住民の使いやすさ」から逆算し、情報を集めて整える仕組みづくりから手がけました。','※町の公式サイトではなく、特定の候補者を応援するものでもありません。'],g:'シビックテック／情報設計／GitHub Pages'},
+ {k:'サイト',t:'響きを届けるトークセン 和香',s:'個人事業のサイト',img:'waka',u:'https://waka-toksen.com/',p:['高知県四万十町を拠点に活動するトークセン施術者のサイト。施術の内容と料金、セルフトークセン「kuksa」の案内を、スマートフォンでも探しやすい形に整理しました。','公開時の独自ドメイン接続や、SNSで共有したときの表示、アクセス解析の設定まで担当しています。'],g:'個人事業のサイト／情報設計／独自ドメイン接続／AI活用'},
+ {k:'仕組み',t:'帳簿・仕入帳のデータ化と運用設計',s:'経理事務（社名非公開）',tile:'<span class="l3">いつもの帳簿を、そのまま活かして</span><span class="l3">手入力の時間を、少しずつ減らし</span><span class="l3">請求書から帳簿まで、続けられる形に</span>',y:1,p:['社内で使ってきた既存のExcel帳簿を活かしたまま、紙の請求書からデータ化・運用するための業務設計。入力を始める前に、まず壊れない手順のほうを作りました。','原本は退避してから触る／読み取ったデータは中間シートで検算してから貼る／既存の数式には手を入れない、という安全な運用ルールを組み立てています。'],g:'業務設計／経理事務／Excel／OCR・データ化'},
+ {k:'サイト',t:'ライダーズイン四万十 サイト',s:'宿泊施設のサイト',img:'riders',u:'https://ridersin40010.github.io/',p:['更新が止まっていた旧サイトの管理アカウントを調べて復旧し、四万十川のほとりの宿のサイトを新しく制作しました。','デザイナーのパンフレットとデザイン案をもとにWebページにし、スマートフォンの改行や電話予約への導線を調整。Googleビジネスプロフィールの整備と、宿の名義で引き継げる体制づくりも担当しています。'],g:'宿泊施設のサイト／スマホ対応／引き継ぎ設計／AI活用'},
+ {k:'仕組み',t:'委託事業の運営事務（CUEキュー。）',s:'図書・公園機能の提供',tile:'本と公園のある場所を、町から預かって',p:['四万十町で図書・公園機能を提供する活動を、「育つ会とおわ」が委託事業として運営しています。契約、予算の執行、実績の報告までを年度で回す立場です。','シフトや毎月の報告、広報紙づくりも担当。制度側が求める書式と、現場で実際に起きることの、両方が見える位置にいます。'],g:'委託事業／予算・実績報告／行政対応／年度処理'},
+ {k:'サイト',t:'旧小鳩美術部 サイト',s:'地域文化・子ども・教育',img:'kobato',nosell:1,u:'https://tetiteti36-wq.github.io/kobato-art-site/',p:['四万十町十和地域の子どもたちの創造力を育む「旧小鳩美術部」の公式サイト。活動の世界観を伝え、地域の文化活動の記録と発信の場として設計しました。'],g:'地域文化／子ども・教育／静的サイト'},
+ {k:'仕組み',t:'保護者会・PTAの引き継ぎの「視える化」',s:'学校・保育所まわりの保護者組織（名称非公開）',tile:'<span class="l3">学校と、町と、保護者のあいだ。</span><span class="l3">1年交代の役員の引き継ぎを、</span><span class="l3">視える形に</span>',y:1,p:['学校や保育所まわりの保護者組織は、役員が1年ほどで入れ替わります。仕事や子育てをしながら引き受けた人が、学校、役場、現場の職員、保護者のあいだに立って、名簿や申込書、保険、お便り、話し合いの場まで受け持ちます。','相手によって、窓口も書類も時期も違います。慣れたころには、もう次の人へ渡す番です。','そこで、「いつ・誰に・何を」を1年の流れに沿って並べ、元の資料の場所と、「なぜそうしているのか」という理由も一緒に残しました。初めて役員になった人が、最初の月から見て動ける形をめざしています。'],g:'保護者会・PTA／学校・行政との連絡／年間業務の視える化／引き継ぎ'},
+ {k:'仕組み',t:'チラシや広報紙が、Webに自動でまとまる仕組み',s:'地域団体の広報紙アーカイブ（育つ会とおわ）',img:'kouhou',u:'https://morning-credit-7f7f.tetiteti36.workers.dev/',p:['地域の団体が毎回つくっているチラシや広報紙。配って終わりにせず、Webにまとめて、いつでも共有できるようにした仕組みです。','できあがったPDFをいつもの場所に入れて合図をすると、画像への変換から一覧への追加までを自動で進めます。公開の前には、人の目で確かめます。軽い画像にしているので、スマートフォンでも古いパソコンでも開きやすく、リンクを送るだけで見てもらえます。','発行した順に活動の記録が残っていくので、補助金や助成金を受けている団体なら、実績報告の資料としても役立ちます。年度末に、チラシを探し集める手間も減らせます。'],g:'チラシ・広報紙のWeb化／自動化／活動の記録／実績報告'},
+ {k:'文章',t:'図書館雑誌（日本図書館協会）2026年6月号 寄稿論考',s:'依頼執筆',tile:'市民と図書館の、これから',p:['特集「みんなで考え、つくり、育てる図書館の未来」に、市民の立場からの執筆依頼を受けて寄稿。「市民と図書館の未来プロジェクト」への期待と、これからの図書館のあり方についての論考です。'],g:'依頼執筆／論考／図書館／地域実践'},
+ {k:'絵',t:'キャラクターを使ったコンテンツ制作・展開',s:'LINEスタンプ・マンガ',img:'chara',u:'https://tetiteti36-wq.github.io/chara-zukan/',p:['オリジナルキャラクターを起点に、LINEスタンプ40種の商品化と、家計管理という身近だけど難しいテーマを描くマンガへ展開した制作例。','キャラクターづくりから、発信・コンテンツ化までご相談に対応できます。'],g:'キャラクターデザイン／LINEスタンプ制作／マンガ化'},
+ {k:'サイト',t:'関係者だけで見られる、プライベートWebアルバム',s:'特別な日も、いつもの日も（体験デモ）',img:'album',u:'https://tetiteti36-wq.github.io/album-demo/',nosell:1,p:['旅、お誕生日、出産、結婚、卒業。特別な日はもちろん、なんでもない一日を特別な日として残すこともできます。写真や動画と、その日のお話をお預かりして、関係者だけで見られるWebアルバムにまとめます。使い方は自由です。','写真と動画に、その日の出来事や一緒にいた人、訪れた場所のリンクを添えて、一日の流れに沿って並べます。見てほしい方にだけURLをお渡しするので、離れて暮らすご家族やご友人とも一緒に楽しめます。ご希望で合言葉もつけられます。','実際に制作してお届けしたアルバムをもとにした体験デモを公開しています。プライバシー保護のため、登場人物は仮名、写真と動画はAIで作ったものに置き換えています。'],g:'プライベートアルバム／写真・動画／場所のリンク／ご希望で合言葉'},
+ {k:'文章',t:'こどもの図書館（児童図書館研究会機関誌）2024年9月号 論考',s:'依頼執筆',tile:'子どもの読書の権利は、守られているか',y:1,p:['特集「子どもの読書の権利は守られているか」への執筆依頼に応えた論考。子どもの読書環境と、それを支える大人の役割、議会や政治との関わりについて、四万十での活動をもとに執筆しました。'],g:'依頼執筆／論考／児童図書館／地域実践'},
+ {k:'仕組み',t:'四万十町認定スマホサポーター',s:'スマホ・PCサポート',tile:'スマホの困りごとを、一緒に',p:['四万十町が認定する、スマートフォン・パソコンのサポーターです。ご高齢の方を中心に、地域の方の「困った」を一緒に解決しています。','2026年は、社会福祉協議会のスマホ講座で講師も務めました。進行表や、大きな字とイラストの持ち帰り資料も用意し、声での入力やAIとの会話を、実際に触りながら試していただく内容です。'],g:'スマホ・PCサポート／講座の講師／資料づくり／地域活動'}
+];
+// サイトの説明に添える「装備5点」
+const soubi='<p class="plus"><b>ご希望で「装備5点」もお付けします</b>共有したときの画像（OGP）・説明文・ファビコン・ホーム画面用アイコン・アクセス解析の5つです。ご希望に応じて、必要なものだけでも。<a href="https://tetiteti36-wq.github.io/portfolio/site-5/" target="_blank" rel="noopener">装備5点のくわしい説明</a></p>';
+const $=s=>document.querySelector(s),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// 議会ナビのカード：ひとりが聞いて、もうひとりが答える（言葉は議会ナビのトップから）
+const gkQA=[['投票所はどこ？','52か所から、さがせます','#ffc93c'],['いまの議員さんは、どんな人？','全員を、同じ形で紹介','#8fd3ec'],['議会を見に行くには？','予約なし・無料です','#86cfa7'],['町の公式サイト、どこを見る？','知りたいことから探せます','#f9b0c0']];
+const gkHtml='<span class="gk" aria-hidden="true"><span class="gk-say"></span><span class="gk-box"><i class="gk-q">?</i><i class="gk-a">!</i><span class="gk-c"><img class="q" src="img/haneke_kangaechu.webp" alt=""><img class="a" src="img/haneke_aisatsu.webp" alt=""></span><span class="gk-c"><img class="q" src="img/kurukuru_nikkori.webp" alt=""><img class="a" src="img/kurukuru_ryote.webp" alt=""></span></span></span>';
+function gkStart(root){const g=root.querySelector('.gk');if(!g||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ let n=0,t;const say=g.querySelector('.gk-say'),box=g.querySelector('.gk-box');
+ const step=()=>{if(!g.isConnected){clearInterval(t);io.disconnect();return}
+  const [q,a,c]=gkQA[(n>>1)%gkQA.length],ans=n%2;say.textContent=ans?a:q;box.style.backgroundColor=c;
+  g.classList.toggle('ans',!!ans);say.style.animation='none';say.offsetWidth;say.style.animation='';n++};
+ const io=new IntersectionObserver(([e])=>{clearInterval(t);if(e.isIntersecting){g.classList.add('on');step();t=setInterval(step,2200)}});
+ io.observe(g.parentElement)}
+const thumb=i=>`<span class="thumb">${i.img?`<img src="img/${i.img}.jpg" alt="" width="880" height="462">${i.live?gkHtml:''}`:`<span class="tile${i.y?' y':''}"><span>${i.tile}</span></span>`}</span>`;
+$('#grid').innerHTML=items.map((i,n)=>`<li data-k="${i.k}"><button class="card" data-n="${n}">${thumb(i)}<b>${i.t}</b><small>${i.s}</small></button></li>`).join('');
+const kinds=['すべて',...new Set(items.map(i=>i.k))];
+$('.filter').innerHTML=kinds.map((k,n)=>`<button aria-pressed="${!n}">${k}</button>`).join('');
+$('.filter').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('.filter button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ document.querySelectorAll('.grid li').forEach(l=>l.hidden=b.textContent!=='すべて'&&l.dataset.k!==b.textContent)};
+const dlg=$('#dlg');
+$('#grid').onclick=e=>{const b=e.target.closest('.card');if(!b)return;const i=items[b.dataset.n];
+ $('#dbody').innerHTML=thumb(i)+`<div class="body"><h3 id="dt">${i.t}</h3>${i.p.map(x=>`<p>${x}</p>`).join('')}<ul class="tags">${i.g.split('／').map(x=>`<li>${x}</li>`).join('')}</ul>${i.u?`<a class="go" href="${i.u}" target="_blank" rel="noopener">${i.k==='サイト'?'サイトを見る':'制作例を見る'}</a>`:''}${i.k==='サイト'&&!i.nosell?soubi:''}</div>`;
+ dlg.showModal();dlg.scrollTop=0;dlg.querySelectorAll('.tile').forEach(dotTile);gkStart(dlg)};
+$('.close').onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+
+// ───── 点描。触ったところが球体のようにふくらむ ─────
+// paint(x,y) が点ごとの [半径, 色] を返す。レンズの中の点は、球の表面に貼った位置と大きさへ動かす
+function dots(box,{gap,lens,paint,frame,first,base,lit,flat}){
+ const cv=document.createElement('canvas'),c=cv.getContext('2d');cv.setAttribute('aria-hidden','true');box.prepend(cv);
+ const o={W:0,H:0,mx:0,my:0,x:0,y:0,s:0,goal:0,vis:false,run:false};
+ const draw=()=>{const{W,H}=o,g=gap(W),L=lens(W,H);c.clearRect(0,0,W,H);
+  for(let y=g/2;y<H+g;y+=g)for(let x=g/2;x<W+g;x+=g){
+   let[r,col]=paint(x,y,g,o),X=x,Y=y,sq=1,an=0;
+   if(o.s>.01){const dx=x-o.x,dy=y-o.y,d=Math.hypot(dx,dy);
+    if(d<L){const t=d/L,z=Math.sqrt(1-t*t),m=1+o.s*(.55*z);           // z＝球の高さ
+     const nd=d*(1+o.s*.42*(1-t));X=o.x+(d?dx/d*nd:0);Y=o.y+(d?dy/d*nd:0);
+     r=Math.min(r*(1+o.s*.5*z)+o.s*g*.24*z,g*.66)*m**.2;if(lit&&col===base&&o.s>.15)col=lit;sq=1-o.s*.62*t**3;an=Math.atan2(dy,dx)}}
+   c.fillStyle=col===base&&flat?flat:col;c.beginPath();c.ellipse(X,Y,Math.max(r*sq,.3),Math.max(r,.3),an,0,7);c.fill()}};
+ const tick=t=>{if(!o.vis){o.run=false;return}
+  const p=[o.x,o.y,o.s];o.x+=(o.mx-o.x)*.14;o.y+=(o.my-o.y)*.14;o.s+=(o.goal-o.s)*.1;
+  const f=frame&&frame(o,t),mv=Math.abs(p[0]-o.x)+Math.abs(p[1]-o.y)+Math.abs(p[2]-o.s)*50>.05;
+  if(mv||f)draw();
+  if(mv||frame)requestAnimationFrame(tick);else o.run=false};
+ const go=()=>{if(!o.run&&o.vis&&!reduce){o.run=true;requestAnimationFrame(tick)}};
+ const at=e=>{const b=box.getBoundingClientRect();o.mx=e.clientX-b.left;o.my=e.clientY-b.top;if(o.s<.02){o.x=o.mx;o.y=o.my}o.goal=1;go()};
+ box.addEventListener('pointermove',at);box.addEventListener('pointerdown',at);
+ box.addEventListener('pointerleave',()=>{o.goal=0;go()});box.addEventListener('pointercancel',()=>{o.goal=0;go()});
+ new IntersectionObserver(([e])=>{o.vis=e.isIntersecting;go()}).observe(box);
+ new ResizeObserver(()=>{const d=Math.min(devicePixelRatio||1,2),W=box.clientWidth,H=box.clientHeight;if(!W)return;
+  if(!o.W&&first)first(o,W,H);o.W=W;o.H=H;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);draw()}).observe(box);
+}
+function dotTile(t){const y=t.classList.contains('y');
+ dots(t,{gap:()=>18,lens:(W,H)=>H*.52,base:'b',lit:y?'#d9ab0c':'#2f7a75',paint:(a,b,g)=>[g*.24,'b'],flat:y?'#e6bf22':'#1f5a57'})}
+document.querySelectorAll('.grid .tile').forEach(dotTile);gkStart($('#grid'));
+
+// 相談欄：点の大きさだけで梟の目を描き、黒目が追いかけ、ときどきまばたき
+let px=.3,py=.4,blink=0,next=0;
+dots($('.contact'),{gap:W=>W<600?11:14,lens:(W,H)=>Math.min(W*.36,220),base:'#22605d',lit:'#3f8f88',
+ first:(o,W,H)=>{o.mx=o.x=W*.3;o.my=o.y=H*.4},
+ frame:(o,t)=>{const a=px+py+blink;px+=(o.mx/o.W-px)*.08;py+=(o.my/o.H-py)*.08;
+  if(!next)next=t+1500;if(t>next){const k=(t-next)/260;blink=k<1?Math.sin(k*Math.PI):0;if(k>=1)next=t+2600+Math.random()*3000}
+  return Math.abs(px+py+blink-a)>.0004},
+ paint:(x,y,g,{W,H})=>{const m=W<600,R=Math.min(W*(m?.19:.1),H*.22),cy=m?H*.68:H*.5,cx=m?W*.5:W*.755,open=Math.max(1-blink,.08);
+  for(const s of[-1,1]){const ex=cx+s*R*1.12,dx=x-ex,dy=(y-cy)/open,q=Math.hypot(dx,dy);
+   if(q<R){const p=Math.hypot(dx-(px*W-ex)/W*R*.6,dy-(py*H-cy)/H*R*.6);return p<R*.42?[g*.08,'#1f5654']:[g*(.26+.2*(1-q/R)),'#f4d03a']}
+   if(q<R*1.3)return[g*.3,'#2f6f6b']}
+  return[g*.14,'#22605d']}});
+
+// カードの終わり：小さな点がだんだん育って、緑の面になる
+const melt=$('.melt');
+new ResizeObserver(()=>{const d=Math.min(devicePixelRatio||1,2),W=melt.clientWidth,H=melt.clientHeight,c=melt.getContext('2d'),g=W<600?16:24;
+ melt.width=W*d;melt.height=H*d;c.scale(d,d);c.fillStyle='#0f3b3a';
+ for(let y=H,n=0;y>-g;y-=g*.5,n++)for(let x=n%2?g/2:0;x<W+g;x+=g){const t=1-y/H;c.beginPath();c.arc(x,H-t*H,g*.6*Math.max(0,1-t)**1.7,0,7);c.fill()}
+}).observe(melt);
+
+// 緑の面に入ったら、見出しの文字とにじみを切りかえる
+const hd=$('header'),fd=$('.fade'),can=$('#can');
+const edge=()=>{const y=can.getBoundingClientRect().top;hd.classList.toggle('dark',y<30);fd.classList.toggle('off',y<innerHeight+melt.clientHeight*.7)};
+addEventListener('scroll',edge,{passive:true});addEventListener('resize',edge);edge();
+// 梟の目：カーソルのほうを少し見る
+if(!reduce)addEventListener('pointermove',e=>{const b=$('.name svg').getBoundingClientRect(),x=e.clientX-b.x-b.width/2,y=e.clientY-b.y-b.height/2,d=Math.hypot(x,y)||1;document.querySelectorAll('.pu').forEach(p=>p.style.transform=`translate(${x/d*14}px,${y/d*12}px)`)},{passive:true});
+</script>
+</body>
+</html>
