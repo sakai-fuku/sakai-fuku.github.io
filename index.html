@@ -61,6 +61,15 @@ header nav a:hover{text-decoration:underline;text-underline-offset:6px;text-deco
 .fade.off{opacity:0}
 /* カードの終わりから緑の面へ、点が育ってつながる */
 .melt{position:absolute;left:0;bottom:0;width:100%;height:clamp(200px,24vw,380px);pointer-events:none}
+.grid>li{transform:translateY(var(--y,0px))}
+/* スマホでは種類ごとに折りたたむ */
+.kind{display:none}
+.kind button{display:grid;grid-template-columns:1fr 44px;gap:2px 14px;align-items:center;width:100%;padding:18px 0;text-align:left}
+.kind strong{font-size:23px;font-weight:900;line-height:1.4}
+.kind strong em{font-style:normal;font-size:15px;font-weight:700;margin-left:.6em;color:var(--ink2)}
+.kind span{grid-column:1;font-size:15px;line-height:1.6;color:var(--ink2)}
+.kind i{grid-column:2;grid-row:1/3;width:44px;height:44px;border:1.5px solid var(--ink);border-radius:50%;background:linear-gradient(var(--ink),var(--ink)) center/14px 2px no-repeat,linear-gradient(var(--ink),var(--ink)) center/2px 14px no-repeat;transition:transform .3s,background-color .3s}
+.kind [aria-expanded=true] i{transform:rotate(45deg);background-color:var(--yuzu)}
 .card{display:block;width:100%;text-align:left;padding:0}
 .card[hidden],li[hidden]{display:none}
 .thumb{display:block;aspect-ratio:1.905;overflow:hidden;border-radius:6px;position:relative;box-shadow:0 1px 0 var(--line),0 6px 18px rgba(15,59,58,.1)}
@@ -68,16 +77,16 @@ header nav a:hover{text-decoration:underline;text-underline-offset:6px;text-deco
 .card:hover img{transform:scale(1.04)}
 .gk{position:absolute;inset:0;container-type:inline-size;display:none}
 .gk.on{display:block}
-.thumb .gk img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:bottom;transform:none;transition:none}
+.thumb .gk img{position:absolute;left:50%;bottom:0;width:auto;max-width:none;height:100%;transform:translateX(-50%);transition:none}
 .gk-say{position:absolute;left:4.2%;top:72%;width:53%;height:18%;display:flex;align-items:center;justify-content:center;background:#fff;border:max(1.5px,.34cqw) solid #1d1d1f;border-radius:1.8cqw;color:#1d1d1f;font-weight:900;font-size:3.35cqw;line-height:1;white-space:nowrap;animation:gkpop .38s cubic-bezier(.3,1.6,.5,1)}
 .gk.ans .gk-say{background:#fff3c2}
 .gk::before{content:"";position:absolute;left:3.9%;top:71%;width:52%;height:16%;background:#faf8f3}
 .gk-box{position:absolute;left:59.2%;top:15.8%;width:37.2%;height:74.4%;border:max(1.5px,.34cqw) solid #1d1d1f;border-radius:2.6cqw;overflow:hidden;transition:background-color .5s}
-.gk-c{position:absolute;bottom:7%;width:47%;height:68%;left:3%;transform-origin:50% 100%;animation:gksway 2.2s ease-in-out infinite}
+.gk-c{position:absolute;bottom:3%;width:47%;height:77%;left:3%;transform-origin:50% 100%;animation:gksway 2.2s ease-in-out infinite}
 .gk-c+.gk-c{left:50%;animation-delay:-1.1s}
 .gk .a,.gk.ans .q{visibility:hidden}.gk.ans .a{visibility:visible}
 .gk.ans .gk-c+.gk-c{animation:gkhop .55s ease-out 2}
-.gk-box i{position:absolute;top:7%;width:5.2cqw;height:5.2cqw;display:grid;place-items:center;border:max(1.5px,.3cqw) solid #1d1d1f;border-radius:50%;font:900 3.3cqw/1 "Zen Kaku Gothic New",sans-serif;color:#1d1d1f;background:#fff;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.gk-box i{position:absolute;z-index:1;top:3.5%;width:4.8cqw;height:4.8cqw;display:grid;place-items:center;border:max(1.5px,.3cqw) solid #1d1d1f;border-radius:50%;font:900 3.3cqw/1 "Zen Kaku Gothic New",sans-serif;color:#1d1d1f;background:#fff;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
 .gk-q{left:19%}.gk-a{right:19%;transform:scale(0)}
 .gk.ans .gk-q{transform:scale(0)}.gk.ans .gk-a{transform:none}
 @keyframes gkpop{from{transform:scale(.9);opacity:.3}}
@@ -134,7 +143,11 @@ dialog .thumb{border-radius:0;box-shadow:none}
 
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){
- .grid{grid-template-columns:1fr;gap:28px}
+ .grid{grid-template-columns:1fr;gap:0;padding-inline:var(--pad)}
+ .filter{display:none}
+ .kind{display:block;border-top:1.5px solid var(--ink)}
+ .grid>li:not(.kind){display:none;padding-bottom:28px}
+ .grid>li.open{display:block;animation:up .35s cubic-bezier(.2,.7,.2,1)}
  header .name{font-size:19px} header nav{font-size:13px;gap:0} header nav a{padding:10px 5px}
  .tile{font-size:21px} .tile .l3{font-size:min(.9em,4.4vw)}
  .grid{padding-bottom:230px}
@@ -157,7 +170,8 @@ dialog .thumb{border-radius:0;box-shadow:none}
   <p>現場にあるやり方や想いを丁寧に伺い、AIも実務で活かしながら、無理なく続けられる形に整えることを大切にしています。</p>
 </section>
 
-<div class="filter" id="works" role="group" aria-label="種類でしぼる"></div>
+<div id="works"></div>
+<div class="filter" role="group" aria-label="種類でしぼる"></div>
 <div class="works"><canvas class="melt" aria-hidden="true"></canvas><ul class="grid" id="grid"></ul><div class="fade" aria-hidden="true"></div></div>
 
 <section class="can" id="can">
@@ -216,12 +230,24 @@ function gkStart(root){const g=root.querySelector('.gk');if(!g||matchMedia('(pre
 const thumb=i=>`<span class="thumb">${i.img?`<img src="img/${i.img}.jpg" alt="" width="880" height="462">${i.live?gkHtml:''}`:`<span class="tile${i.y?' y':''}"><span>${i.tile}</span></span>`}</span>`;
 $('#grid').innerHTML=items.map((i,n)=>`<li data-k="${i.k}"><button class="card" data-n="${n}">${thumb(i)}<b>${i.t}</b><small>${i.s}</small></button></li>`).join('');
 const kinds=['すべて',...new Set(items.map(i=>i.k))];
+// スマホの折りたたみに添える一言
+const about={仕組み:'受発注・帳簿・引き継ぎ・広報紙など',サイト:'宿・個人事業・議会ナビ・アルバムなど',文章:'専門誌への寄稿',絵:'LINEスタンプ・マンガ'};
+const grid=$('#grid'),cards=[...grid.children],small=matchMedia('(max-width:600px)');
+const heads=kinds.slice(1).map(k=>{const l=document.createElement('li');l.className='kind';
+ l.innerHTML=`<button aria-expanded="false"><strong>${k}<em>${items.filter(i=>i.k===k).length}件</em></strong><span>${about[k]||''}</span><i aria-hidden="true"></i></button>`;
+ l.firstChild.onclick=e=>{const b=e.currentTarget,o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);
+  cards.forEach(c=>{if(c.dataset.k===k)c.classList.toggle('open',o)});edge()};
+ l.dataset.kind=k;return l});
+// 幅に合わせて並べかえる（スマホ：種類ごと／広い画面：元の順）
+const arrange=()=>{if(small.matches){cards.forEach(c=>c.hidden=false);
+  heads.forEach(h=>grid.append(h,...cards.filter(c=>c.dataset.k===h.dataset.kind)))}
+ else{heads.forEach(h=>h.remove());grid.append(...cards);const p=$('.filter [aria-pressed=true]');if(p)p.click()}};
 $('.filter').innerHTML=kinds.map((k,n)=>`<button aria-pressed="${!n}">${k}</button>`).join('');
 $('.filter').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  document.querySelectorAll('.filter button').forEach(x=>x.setAttribute('aria-pressed',x===b));
- document.querySelectorAll('.grid li').forEach(l=>l.hidden=b.textContent!=='すべて'&&l.dataset.k!==b.textContent)};
+ cards.forEach(l=>l.hidden=b.textContent!=='すべて'&&l.dataset.k!==b.textContent)};
 const dlg=$('#dlg');
-$('#grid').onclick=e=>{const b=e.target.closest('.card');if(!b)return;const i=items[b.dataset.n];
+grid.onclick=e=>{const b=e.target.closest('.card');if(!b)return;const i=items[b.dataset.n];
  $('#dbody').innerHTML=thumb(i)+`<div class="body"><h3 id="dt">${i.t}</h3>${i.p.map(x=>`<p>${x}</p>`).join('')}<ul class="tags">${i.g.split('／').map(x=>`<li>${x}</li>`).join('')}</ul>${i.u?`<a class="go" href="${i.u}" target="_blank" rel="noopener">${i.k==='サイト'?'サイトを見る':'制作例を見る'}</a>`:''}${i.k==='サイト'&&!i.nosell?soubi:''}</div>`;
  dlg.showModal();dlg.scrollTop=0;dlg.querySelectorAll('.tile').forEach(dotTile);gkStart(dlg)};
 $('.close').onclick=()=>dlg.close();
@@ -281,6 +307,23 @@ new ResizeObserver(()=>{const d=Math.min(devicePixelRatio||1,2),W=melt.clientWid
 const hd=$('header'),fd=$('.fade'),can=$('#can');
 const edge=()=>{const y=can.getBoundingClientRect().top;hd.classList.toggle('dark',y<30);fd.classList.toggle('off',y<innerHeight+melt.clientHeight*.7)};
 addEventListener('scroll',edge,{passive:true});addEventListener('resize',edge);edge();
+arrange();small.addEventListener('change',()=>{arrange();edge()});
+// スクロールすると列がずれて遅れ、止めると左・真ん中の順に少し揺れて追いつく（右は動かない）
+if(!reduce){
+ const spring=[{a:1,k:70,c:9.5,y:0,v:0},{a:.6,k:100,c:12,y:0,v:0}];
+ let last=scrollY,sp=0,run=false,pt=0;
+ const set=()=>{const n=getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+  cards.filter(c=>!c.hidden).forEach((c,i)=>{const q=i%n;c.style.setProperty('--y',n>1&&q<n-1&&spring[q]?spring[q].y.toFixed(2)+'px':'0px')})};
+ const tick=t=>{const dt=Math.min((t-pt)/1000||.016,.032);pt=t;
+  const now=scrollY,v=(now-last)/dt;last=now;sp+=(v-sp)*Math.min(1,dt*14);
+  let live=Math.abs(sp)>4;
+  spring.forEach(s=>{const goal=Math.max(-70,Math.min(70,sp*.045))*s.a;
+   s.v+=((goal-s.y)*s.k-s.v*s.c)*dt;s.y+=s.v*dt;if(Math.abs(s.y)>.15||Math.abs(s.v)>2)live=true});
+  if(!live){spring.forEach(s=>s.y=s.v=0);sp=0;run=false}
+  set();if(run)requestAnimationFrame(tick)};
+ addEventListener('scroll',()=>{if(run||small.matches)return;run=true;pt=performance.now();requestAnimationFrame(tick)},{passive:true});
+ small.addEventListener('change',()=>{spring.forEach(s=>s.y=s.v=0);set()});
+}
 // 梟の目：カーソルのほうを少し見る
 if(!reduce)addEventListener('pointermove',e=>{const b=$('.name svg').getBoundingClientRect(),x=e.clientX-b.x-b.width/2,y=e.clientY-b.y-b.height/2,d=Math.hypot(x,y)||1;document.querySelectorAll('.pu').forEach(p=>p.style.transform=`translate(${x/d*14}px,${y/d*12}px)`)},{passive:true});
 </script>
