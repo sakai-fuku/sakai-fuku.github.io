@@ -74,7 +74,9 @@ header nav a:hover{text-decoration:underline;text-underline-offset:6px;text-deco
 .card[hidden],li[hidden]{display:none}
 .thumb{display:block;aspect-ratio:1.905;overflow:hidden;border-radius:6px;position:relative;box-shadow:0 1px 0 var(--line),0 6px 18px rgba(15,59,58,.1)}
 .thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.card:hover img{transform:scale(1.04)}
+/* マウスのある側が奥へ傾き、離すとふわっと戻る。押すと少し沈む */
+.grid .thumb{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1));transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .5s}
+@media(hover:hover){.card:hover .thumb{box-shadow:0 14px 30px rgba(15,59,58,.2)}.card:active .thumb{--sc:.96}}
 .gk{position:absolute;inset:0;container-type:inline-size;display:none}
 .gk.on{display:block}
 .thumb .gk img{position:absolute;left:50%;bottom:0;width:auto;max-width:none;height:100%;transform:translateX(-50%);transition:none}
@@ -308,22 +310,41 @@ const hd=$('header'),fd=$('.fade'),can=$('#can');
 const edge=()=>{const y=can.getBoundingClientRect().top;hd.classList.toggle('dark',y<30);fd.classList.toggle('off',y<innerHeight+melt.clientHeight*.7)};
 addEventListener('scroll',edge,{passive:true});addEventListener('resize',edge);edge();
 arrange();small.addEventListener('change',()=>{arrange();edge()});
-// スクロールすると列がずれて遅れ、止めると左・真ん中の順に少し揺れて追いつく（右は動かない）
+// スクロールは、止めたあとも少し滑って静かに止まる。列はその速さに合わせてずれ、滑りと一緒に戻る
+// （左がいちばん先へ、真ん中がその6割、右は少しだけ遅れる）
 if(!reduce){
- const spring=[{a:1,k:70,c:9.5,y:0,v:0},{a:.6,k:100,c:12,y:0,v:0}];
- let last=scrollY,sp=0,run=false,pt=0;
- const set=()=>{const n=getComputedStyle(grid).gridTemplateColumns.split(' ').length;
-  cards.filter(c=>!c.hidden).forEach((c,i)=>{const q=i%n;c.style.setProperty('--y',n>1&&q<n-1&&spring[q]?spring[q].y.toFixed(2)+'px':'0px')})};
- const tick=t=>{const dt=Math.min((t-pt)/1000||.016,.032);pt=t;
-  const now=scrollY,v=(now-last)/dt;last=now;sp+=(v-sp)*Math.min(1,dt*14);
-  let live=Math.abs(sp)>4;
-  spring.forEach(s=>{const goal=Math.max(-70,Math.min(70,sp*.045))*s.a;
-   s.v+=((goal-s.y)*s.k-s.v*s.c)*dt;s.y+=s.v*dt;if(Math.abs(s.y)>.15||Math.abs(s.v)>2)live=true});
-  if(!live){spring.forEach(s=>s.y=s.v=0);sp=0;run=false}
-  set();if(run)requestAnimationFrame(tick)};
- addEventListener('scroll',()=>{if(run||small.matches)return;run=true;pt=performance.now();requestAnimationFrame(tick)},{passive:true});
- small.addEventListener('change',()=>{spring.forEach(s=>s.y=s.v=0);set()});
+ const lead=[-1,-.6,.22];
+ let goal=null,pos=0,last=scrollY,vel=0,off=0,run=false,pt=0,n=3,h=250,shown=[];
+ const layout=()=>{n=small.matches?1:getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+  shown=cards.filter(c=>!c.hidden);h=shown[0]?shown[0].offsetHeight:250;
+  cards.forEach(c=>c.style.removeProperty('--y'))};
+ const col=i=>n<2?0:n===2?[lead[0],lead[2]][i%2]:lead[i%3];
+ const tick=t=>{const dt=Math.min(Math.max((t-pt)/1000,.004),.05);pt=t;
+  if(goal!==null){
+   if(Math.abs(scrollY-pos)>3)goal=null;                    // ほかの操作で動いたら、そちらを優先
+   else{pos+=(goal-pos)*(1-Math.exp(-5*dt));if(Math.abs(goal-pos)<.4){pos=goal;goal=null}
+    scrollTo({top:pos,behavior:'instant'})}}
+  const now=scrollY;vel+=((now-last)/dt/60-vel)*(1-Math.exp(-18*dt));last=now;
+  const aim=70*Math.tanh(vel*h*.01/70);off+=(aim-off)*(1-Math.exp(-14*dt));
+  const live=goal!==null||Math.abs(off)>.05||Math.abs(vel)>.02;if(!live)off=vel=0;
+  if(n>1)shown.forEach((c,i)=>c.style.setProperty('--y',(off*col(i)).toFixed(2)+'px'));
+  if(live)requestAnimationFrame(tick);else run=false};
+ const go=()=>{if(run)return;run=true;pt=performance.now();requestAnimationFrame(tick)};
+ addEventListener('scroll',go,{passive:true});
+ addEventListener('wheel',e=>{if(e.ctrlKey||e.shiftKey||dlg.open||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();
+  if(goal===null)goal=pos=scrollY;
+  const d=e.deltaY*(e.deltaMode===1?16.7:e.deltaMode===2?innerHeight:1);
+  goal=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,goal+d));go()},{passive:false});
+ for(const k of['pointerdown','keydown','click'])addEventListener(k,()=>{goal=null},true);
+ layout();addEventListener('resize',layout);small.addEventListener('change',layout);
+ $('.filter').addEventListener('click',layout);
 }
+// カードの傾き（マウスのときだけ。指のタッチでは動かさない）
+if(!reduce)cards.forEach(l=>{const b=l.querySelector('.card'),t=b.querySelector('.thumb');
+ const put=(x,y)=>{t.style.setProperty('--ry',x.toFixed(2)+'deg');t.style.setProperty('--rx',y.toFixed(2)+'deg')};
+ b.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const q=b.getBoundingClientRect(),h=t.offsetHeight,c=v=>Math.max(-1,Math.min(1,v));
+  put(5*c((e.clientX-q.left)/q.width*2-1),-5*c((e.clientY-q.top)/h*2-1))});
+ b.addEventListener('pointerleave',()=>put(0,0))});
 // 梟の目：カーソルのほうを少し見る
 if(!reduce)addEventListener('pointermove',e=>{const b=$('.name svg').getBoundingClientRect(),x=e.clientX-b.x-b.width/2,y=e.clientY-b.y-b.height/2,d=Math.hypot(x,y)||1;document.querySelectorAll('.pu').forEach(p=>p.style.transform=`translate(${x/d*14}px,${y/d*12}px)`)},{passive:true});
 </script>
